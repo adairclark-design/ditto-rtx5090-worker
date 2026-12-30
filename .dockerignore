@@ -1,0 +1,11 @@
+.git
+.gitignore
+__pycache__
+*.py[cod]
+*.mp4
+*.wav
+checkpoints/
+.env
+.env.*
+.DS_Store
+tmp/
