@@ -38,6 +38,8 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/adairclark-design/ditto-rtx5090:latest
+          tags: |
+            ghcr.io/adairclark-design/ditto-rtx5090:latest
+            ghcr.io/adairclark-design/ditto-rtx5090:v2
           cache-from: type=gha
           cache-to: type=gha,mode=max

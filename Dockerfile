@@ -70,6 +70,17 @@ RUN git clone --depth 1 https://github.com/antgroup/ditto-talkinghead.git /opt/d
 RUN sed -i 's/-march=native/-march=x86-64-v2/g' /opt/ditto/core/utils/blend/blend.pyxbld && \
     python3 -c "import sys; sys.path.insert(0, '/opt/ditto'); from core.utils.blend import blend_images_cy; from stream_pipeline_offline import StreamSDK; print('Ditto imports + Cython blend OK')"
 
+# MediaPipe FaceLandmarker headless EGL/GLES runtime libraries (placed after PyTorch to preserve layer cache)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libegl1 \
+    libgles2 \
+    libglx-mesa0 \
+    libsm6 \
+    libxext6 \
+    libxrender1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -c "import ctypes, mediapipe as mp; ctypes.CDLL('libEGL.so.1'); ctypes.CDLL('libGLESv2.so.2'); from mediapipe.tasks.python import vision, BaseOptions; print('MediaPipe + libEGL/libGLESv2 OK')"
+
 WORKDIR /app
 COPY download_models.py server.py /app/
 
